@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>You're Invited 🎉</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --pink-50:#fff0f6;--pink-100:#ffd6e7;--pink-200:#ffadd2;
+    --pink-400:#f06292;--pink-500:#e91e8c;--pink-600:#c2185b;
+    --hot:#ff1493;--rose:#ff69b4;--blush:#ffb6c1;
+    --cream:#fff9fb;--white:#ffffff;
+  }
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'DM Sans',sans-serif;
+    background:var(--cream);
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+
+  /* FLOATING ELEMENTS */
+  .floaters{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden}
+  .floater{position:absolute;font-size:1.4rem;animation:float linear infinite;opacity:0.18}
+  @keyframes float{
+    0%{transform:translateY(110vh) rotate(0deg);opacity:0}
+    10%{opacity:0.18}
+    90%{opacity:0.18}
+    100%{transform:translateY(-10vh) rotate(360deg);opacity:0}
+  }
+
+  /* SPARKLES */
+  .sparkles{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+  .sp{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff;animation:twinkle 2s ease-in-out infinite}
+  @keyframes twinkle{0%,100%{opacity:0;transform:scale(0)}50%{opacity:1;transform:scale(1)}}
+
+  /* HERO */
+  .hero{
+    position:relative;min-height:100vh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:3rem 1rem 2rem;z-index:1;
+    background:linear-gradient(160deg,#ffe0ef 0%,#ffc2d4 30%,#ffadd2 60%,#f48fb1 100%);
+  }
+  .hero::before{
+    content:'';position:absolute;inset:0;
+    background:
+      radial-gradient(circle at 70% 30%,rgba(255,20,147,0.15) 0%,transparent 60%),
+      radial-gradient(circle at 20% 80%,rgba(255,105,180,0.2) 0%,transparent 50%);
+    pointer-events:none;
+  }
+
+  /* PHOTO CARD */
+  .photo-wrap{
+    position:relative;margin-bottom:2rem;
+    animation:fadeUp 0.9s cubic-bezier(0.16,1,0.3,1) both;
+  }
+  .photo-ring{
+    width:180px;height:180px;border-radius:50%;
+    background:conic-gradient(#fff,#ffb6c1,#ff69b4,#fff,#ffb6c1,#ff69b4,#fff);
+    padding:4px;
+    box-shadow:0 0 0 2px rgba(255,255,255,0.5),0 12px 40px rgba(233,30,140,0.35);
+    animation:spinRing 8s linear infinite;
+  }
+  @keyframes spinRing{to{transform:rotate(360deg)}}
+  .photo-inner{
+    width:100%;height:100%;border-radius:50%;overflow:hidden;
+    background:linear-gradient(135deg,#fce4ec,#f8bbd9);
+    display:flex;align-items:center;justify-content:center;
+    font-size:4rem;
+    cursor:default;
+  }
+  .photo-inner img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+  .photo-hint{
+    position:absolute;bottom:4px;left:50%;transform:translateX(-50%);
+    background:rgba(255,255,255,0.85);border-radius:100px;
+    padding:3px 10px;font-size:0.65rem;color:#c2185b;white-space:nowrap;
+    pointer-events:none;
+  }
+  .photo-badge{
+    position:absolute;bottom:-8px;right:-8px;
+    background:#fff;border-radius:50%;width:44px;height:44px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.4rem;
+    box-shadow:0 4px 14px rgba(233,30,140,0.3);
+    animation:bounce 1.4s ease-in-out infinite;
+  }
+  @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+  /* TITLE */
+  .invite-badge{
+    display:inline-block;
+    background:rgba(255,255,255,0.35);
+    backdrop-filter:blur(8px);
+    -webkit-backdrop-filter:blur(8px);
+    border:1px solid rgba(255,255,255,0.6);
+    border-radius:100px;
+    padding:0.35rem 1.2rem;
+    font-size:0.75rem;font-weight:500;
+    letter-spacing:0.12em;text-transform:uppercase;
+    color:#c2185b;margin-bottom:1rem;
+    animation:fadeUp 0.7s cubic-bezier(0.16,1,0.3,1) 0.1s both;
+  }
+  h1{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(2.8rem,7vw,4.5rem);
+    color:#fff;
+    text-shadow:0 2px 20px rgba(194,24,91,0.3);
+    line-height:1.1;text-align:center;
+    animation:fadeUp 0.8s cubic-bezier(0.16,1,0.3,1) 0.2s both;
+  }
+  .subtitle{
+    font-family:'Playfair Display',serif;
+    font-style:italic;
+    font-size:clamp(1.1rem,3vw,1.4rem);
+    color:rgba(255,255,255,0.9);
+    margin:0.6rem 0 2rem;text-align:center;
+    animation:fadeUp 0.8s cubic-bezier(0.16,1,0.3,1) 0.3s both;
+  }
+
+  /* DIVIDER */
+  .divider{
+    display:flex;align-items:center;gap:0.8rem;
+    color:rgba(194,24,91,0.5);font-size:0.8rem;
+    width:100%;max-width:420px;
+    margin:0.5rem 0;
+    animation:fadeUp 0.9s cubic-bezier(0.16,1,0.3,1) 0.35s both;
+  }
+  .divider::before,.divider::after{
+    content:'';flex:1;height:1px;
+    background:linear-gradient(to right,transparent,rgba(194,24,91,0.25));
+  }
+  .divider::after{background:linear-gradient(to left,transparent,rgba(194,24,91,0.25))}
+
+  /* DETAILS CARD */
+  .card{
+    background:rgba(255,255,255,0.45);
+    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);
+    border:1px solid rgba(255,255,255,0.7);
+    border-radius:24px;
+    padding:2rem 2.5rem;
+    max-width:420px;width:100%;
+    box-shadow:0 8px 40px rgba(194,24,91,0.15),0 2px 0 rgba(255,255,255,0.8) inset;
+    animation:fadeUp 0.9s cubic-bezier(0.16,1,0.3,1) 0.4s both;
+    margin-bottom:1.5rem;
+  }
+  .detail-row{
+    display:flex;align-items:flex-start;gap:1rem;
+    padding:0.85rem 0;
+    border-bottom:1px solid rgba(194,24,91,0.1);
+  }
+  .detail-row:last-child{border-bottom:none}
+  .detail-icon{
+    width:38px;height:38px;min-width:38px;
+    border-radius:12px;
+    background:linear-gradient(135deg,#ff69b4,#e91e8c);
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.1rem;
+    box-shadow:0 4px 12px rgba(233,30,140,0.3);
+  }
+  .detail-label{
+    font-size:0.7rem;font-weight:500;
+    letter-spacing:0.08em;text-transform:uppercase;
+    color:#c2185b;margin-bottom:2px;
+  }
+  .detail-value{
+    font-size:0.95rem;font-weight:400;color:#4a0020;line-height:1.4;
+  }
+  .detail-value span{color:#e91e8c;font-size:0.85rem}
+
+  /* DRESS NOTE */
+  .dress-note{
+    background:linear-gradient(135deg,rgba(255,20,147,0.12),rgba(255,105,180,0.08));
+    border:1px solid rgba(255,20,147,0.2);
+    border-radius:16px;
+    padding:1rem 1.4rem;
+    font-size:0.9rem;color:#7b1a3f;
+    text-align:center;line-height:1.6;
+    max-width:420px;width:100%;
+    animation:fadeUp 0.9s cubic-bezier(0.16,1,0.3,1) 0.5s both;
+    margin-bottom:1.8rem;
+  }
+  .dress-note strong{color:#c2185b}
+
+  /* CTA BUTTON */
+  .cta{
+    display:inline-flex;align-items:center;gap:0.6rem;
+    background:linear-gradient(135deg,#ff1493,#e91e8c,#c2185b);
+    color:#fff;
+    font-family:'DM Sans',sans-serif;
+    font-size:1.05rem;font-weight:500;
+    border:none;border-radius:100px;
+    padding:1rem 2.4rem;
+    cursor:pointer;
+    box-shadow:0 6px 30px rgba(233,30,140,0.45),0 2px 0 rgba(255,255,255,0.25) inset;
+    transition:transform 0.18s ease,box-shadow 0.18s ease;
+    text-decoration:none;
+    animation:fadeUp 1s cubic-bezier(0.16,1,0.3,1) 0.6s both;
+  }
+  .cta:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 12px 40px rgba(233,30,140,0.55)}
+  .cta:active{transform:scale(0.97)}
+
+  .footer-note{
+    margin-top:1rem;
+    font-size:0.78rem;color:rgba(194,24,91,0.55);
+    animation:fadeUp 1s cubic-bezier(0.16,1,0.3,1) 0.7s both;
+  }
+
+  /* MUSIC TOGGLE */
+  .music-btn{
+    position:fixed;bottom:1.5rem;right:1.5rem;z-index:100;
+    background:rgba(255,255,255,0.9);
+    backdrop-filter:blur(8px);
+    -webkit-backdrop-filter:blur(8px);
+    border:2px solid var(--pink-200);
+    border-radius:50%;width:52px;height:52px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.3rem;cursor:pointer;
+    box-shadow:0 4px 20px rgba(233,30,140,0.25);
+    transition:transform 0.15s ease,box-shadow 0.15s ease;
+  }
+  .music-btn:hover{transform:scale(1.1);box-shadow:0 6px 28px rgba(233,30,140,0.4)}
+  .music-pulse{animation:pulse 1.8s ease-in-out infinite}
+  @keyframes pulse{
+    0%,100%{box-shadow:0 4px 20px rgba(233,30,140,0.25)}
+    50%{box-shadow:0 4px 28px rgba(233,30,140,0.5),0 0 0 8px rgba(233,30,140,0.08)}
+  }
+
+  /* CONFETTI */
+  .confetti-piece{
+    position:fixed;top:-10px;
+    pointer-events:none;z-index:9999;
+    border-radius:2px;
+    animation:confettiFall linear forwards;
+  }
+  @keyframes confettiFall{
+    0%{transform:translateY(0) rotate(0deg);opacity:1}
+    100%{transform:translateY(110vh) rotate(720deg);opacity:0}
+  }
+
+  @keyframes fadeUp{
+    from{opacity:0;transform:translateY(28px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+
+  /* RESPONSIVE */
+  @media(max-width:480px){
+    .card{padding:1.5rem 1.25rem}
+    .photo-ring{width:150px;height:150px}
+  }
+</style>
+</head>
+<body>
+
+<div class="floaters" id="floaters"></div>
+<div class="sparkles" id="sparkles"></div>
+
+<section class="hero">
+
+  <div class="photo-wrap">
+    <div class="photo-ring">
+      <!-- Replace the URL below with your actual photo link -->
+      <div class="photo-inner" id="photoInner">
+        <img src="birthdaygirl.jpeg" alt="Birthday Celebration">
+      </div>
+    </div>
+    <div class="photo-badge">🎂</div>
+  </div>
+
+  <div class="invite-badge">✨ Personal Invitation ✨</div>
+
+  <h1>You're Invited </h1>
+  <p class="subtitle">Come celebrate with me!</p>
+
+  <div class="divider">✦ event details ✦</div>
+
+  <div class="card">
+    <div class="detail-row">
+      <div class="detail-icon">⏰</div>
+      <div>
+        <div class="detail-label">Time</div>
+        <div class="detail-value">7:00 PM</div>
+      </div>
+    </div>
+    <div class="detail-row">
+      <div class="detail-icon">📅</div>
+      <div>
+        <div class="detail-label">Date</div>
+        <div class="detail-value">Friday, 1st May 2025</div>
+      </div>
+    </div>
+    <div class="detail-row">
+      <div class="detail-icon">📍</div>
+      <div>
+        <div class="detail-label">Venue</div>
+        <div class="detail-value">Califorian Restaurant<br><span>Dereboyu</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dress-note">
+    👗 <strong>Dress Theme</strong><br>
+    Come looking gorgeoussssss,<br>let's have a good timee 💃🏽🥳
+  </div>
+
+  <button class="cta" id="acceptBtn" onclick="acceptInvite()">
+    Accept Invite 💌
+  </button>
+
+  <p class="footer-note">tap to RSVP via WhatsApp 🤍</p>
+
+</section>
+
+<!-- Music toggle button -->
+<button class="music-btn music-pulse" id="musicBtn" onclick="toggleMusic()" title="Toggle music">
+  🎵
+</button>
+
+<!--
+  MUSIC: Replace the src below with a direct link to your .mp3 file.
+  Tips:
+    - Upload to Google Drive → share → get direct lixank
+    - Or use any publicly hosted .mp3 URL
+-->
+<audio id="bgMusic" loop>
+  <source src="Stormzy - Birthday Girl.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  // ── FLOATING EMOJIS ──
+  const emojis = ['🌸','💕','✨','🎀','💖','🌷','💗','🎊','💝','🫧','🩷','🌺','🎈','🥂'];
+  const floaterEl = document.getElementById('floaters');
+  for(let i = 0; i < 22; i++){
+    const d = document.createElement('div');
+    d.className = 'floater';
+    d.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    d.style.left = Math.random() * 100 + '%';
+    d.style.animationDuration = (8 + Math.random() * 14) + 's';
+    d.style.animationDelay = (Math.random() * 12) + 's';
+    d.style.fontSize = (0.9 + Math.random() * 1.2) + 'rem';
+    floaterEl.appendChild(d);
+  }
+
+  // ── SPARKLES ──
+  const spEl = document.getElementById('sparkles');
+  for(let i = 0; i < 35; i++){
+    const s = document.createElement('div');
+    s.className = 'sp';
+    s.style.left = Math.random() * 100 + '%';
+    s.style.top = Math.random() * 100 + '%';
+    s.style.animationDelay = (Math.random() * 3) + 's';
+    s.style.animationDuration = (1.5 + Math.random() * 2) + 's';
+    const size = (3 + Math.random() * 5) + 'px';
+    s.style.width = s.style.height = size;
+    s.style.opacity = (0.3 + Math.random() * 0.5);
+    spEl.appendChild(s);
+  }
+
+  // ── MUSIC ──
+  const music = document.getElementById('bgMusic');
+  const musicBtn = document.getElementById('musicBtn');
+  let playing = false;
+
+  function toggleMusic(){
+    if(playing){
+      music.pause();
+      musicBtn.textContent = '🎵';
+      musicBtn.classList.add('music-pulse');
+      playing = false;
+    } else {
+      music.play().catch(() => {
+        alert('Could not play music. Make sure you have a valid .mp3 source set in the <audio> tag.');
+      });
+      musicBtn.textContent = '🔊';
+      musicBtn.classList.remove('music-pulse');
+      playing = true;
+    }
+  }
+
+  // ── CONFETTI ──
+  const confColors = ['#ff1493','#ff69b4','#ffb6c1','#ffffff','#c2185b','#ff85a2','#ffd700','#ffadd2'];
+
+  function launchConfetti(){
+    for(let i = 0; i < 90; i++){
+      setTimeout(() => {
+        const p = document.createElement('div');
+        p.className = 'confetti-piece';
+        p.style.left = Math.random() * 100 + 'vw';
+        p.style.background = confColors[Math.floor(Math.random() * confColors.length)];
+        const size = (6 + Math.random() * 8) + 'px';
+        p.style.width = size;
+        p.style.height = size;
+        p.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+        p.style.animationDuration = (1.5 + Math.random() * 2) + 's';
+        p.style.animationDelay = (Math.random() * 0.3) + 's';
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 3800);
+      }, i * 16);
+    }
+  }
+
+  // ── ACCEPT INVITE → WhatsApp ──
+  function acceptInvite(){
+    launchConfetti();
+    const msg = encodeURIComponent('I will be at the party 🎉💕');
+    // Opens WhatsApp with a pre-filled message.
+    // To send to a specific number, replace the URL with:
+    // https://wa.me/905XXXXXXXXX?text=...  (your number with country code, no + or spaces)
+    setTimeout(() => {
+      window.open('https://wa.me/905391178769?text=' + msg, '_blank');
+    }, 500);
+  }
+
+const startMusic = () => {
+  const music = document.getElementById('bgMusic');
+  music.play().then(() => {
+    // Successfully playing! Now remove the listeners.
+    document.removeEventListener('scroll', startMusic);
+    document.removeEventListener('click', startMusic);
+    document.removeEventListener('touchstart', startMusic);
+    
+    // Update the UI button if you have one
+    const musicBtn = document.getElementById('musicBtn');
+    if(musicBtn) {
+      musicBtn.textContent = '🔊';
+      musicBtn.classList.remove('music-pulse');
+    }
+  }).catch(error => {
+    console.log("Playback blocked until more interaction occurs:", error);
+  });
+};
+
+// Listen for scroll, click, or mobile tap
+document.addEventListener('scroll', startMusic);
+document.addEventListener('click', startMusic);
+document.addEventListener('touchstart', startMusic);
+
+</script>
+
+</body>
+</html>
